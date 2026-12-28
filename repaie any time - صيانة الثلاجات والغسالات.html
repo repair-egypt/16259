@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>repaie any time | صيانة الثلاجات والغسالات</title>
+    <meta name="description" content="مركز repaie any time لصيانة الثلاجات والغسالات - الخط الساخن 16529 - خدمة سريعة وموثوقة على مدار الساعة.">
+
+    <!-- خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        skyBrand: {
+                            50: '#F0F9FF',
+                            100: '#E0F2FE',
+                            400: '#38BDF8',
+                            500: '#0EA5E9',
+                            600: '#0284C7',
+                            700: '#0369A1',
+                        },
+                        emeraldBrand: {
+                            50: '#ECFDF5',
+                            100: '#D1FAE5',
+                            400: '#34D399',
+                            500: '#10B981',
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        ice: {
+                            50: '#F4F8FB',
+                            100: '#EEF5F9',
+                            200: '#E2E8F0',
+                        }
+                    },
+                    boxShadow: {
+                        soft: '0 10px 30px rgba(0, 0, 0, 0.06)',
+                        softLg: '0 18px 40px rgba(2, 132, 199, 0.10)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- تنسيقات مخصصة وأنيمشن الصور -->
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            background-color: #FFFFFF;
+            color: #475569;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: #1E293B;
+        }
+
+        /* أنيمشن الطفو للصور والعناصر */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(0.6deg); }
+        }
+
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(10px); }
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+            70% { transform: scale(1); box-shadow: 0 0 0 16px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        @keyframes shineSweep {
+            0% { left: -120%; }
+            100% { left: 140%; }
+        }
+
+        .animate-float-slow {
+            animation: floatSlow 5.5s ease-in-out infinite;
+        }
+
+        .animate-float-reverse {
+            animation: floatReverse 4.5s ease-in-out infinite;
+        }
+
+        .animate-pulse-ring {
+            animation: pulseRing 2s infinite;
+        }
+
+        /* تأثير اللمعان والتكبير لبطاقات الصور */
+        .service-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            background-color: #EEF5F9;
+        }
+
+        .service-img-wrapper img {
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.5s ease;
+        }
+
+        .service-card:hover .service-img-wrapper img {
+            transform: scale(1.1) rotate(1deg);
+            filter: brightness(1.04);
+        }
+
+        .service-img-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.55) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-25deg);
+            pointer-events: none;
+        }
+
+        .service-card:hover .service-img-wrapper::after {
+            animation: shineSweep 0.85s ease forwards;
+        }
+
+        /* تأثير الظهور عند التمرير (Scroll Reveal) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* أكورديون سؤال وجواب */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .faq-item.open .faq-content {
+            max-height: 300px;
+            padding-top: 0.5rem;
+            padding-bottom: 1.25rem;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(180deg);
+            color: #0284C7;
+        }
+
+        .faq-icon {
+            transition: transform 0.35s ease, color 0.35s ease;
+        }
+
+        /* خلفية هيرو فاتحة بنقشة نقطية خفيفة */
+        .hero-light-pattern {
+            background-image: radial-gradient(rgba(2, 132, 199, 0.08) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-skyBrand-500 selection:text-white">
+
+    <!-- ==================== الشريط العلوي الفاتح (Navbar) ==================== -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-ice-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- الشعار -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-skyBrand-500 to-skyBrand-600 flex items-center justify-center text-white shadow-md shadow-skyBrand-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-screwdriver-wrench text-xl"></i>
+                    </div>
+                    <div class="flex flex-col leading-tight">
+                        <span class="text-slate-800 font-extrabold text-xl tracking-wide lowercase" dir="ltr">repaie any time</span>
+                        <span class="text-skyBrand-600 text-xs font-bold">صيانة الثلاجات والغسالات</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل (سطح المكتب) -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-slate-600">
+                    <a href="#home" class="hover:text-skyBrand-600 transition-colors">الرئيسية</a>
+                    <a href="#services" class="hover:text-skyBrand-600 transition-colors">الثلاجات والغسالات</a>
+                    <a href="#about" class="hover:text-skyBrand-600 transition-colors">عننا</a>
+                    <a href="#faq" class="hover:text-skyBrand-600 transition-colors">سؤال وجواب</a>
+                    <a href="#privacy" class="hover:text-skyBrand-600 transition-colors">سياسة الخصوصية</a>
+                    <a href="#contact" class="hover:text-skyBrand-600 transition-colors">اتصل بنا</a>
+                </nav>
+
+                <!-- زر الخط الساخن + زر القائمة للموبايل -->
+                <div class="flex items-center gap-3">
+                    <a href="tel:16529" class="hidden sm:flex items-center gap-2.5 bg-gradient-to-r from-emeraldBrand-500 to-emeraldBrand-600 hover:from-emeraldBrand-600 hover:to-emeraldBrand-700 text-white font-bold px-5 py-2.5 rounded-full shadow-md shadow-emeraldBrand-500/25 transition-all hover:scale-105">
+                        <i class="fa-solid fa-phone-volume animate-bounce"></i>
+                        <span class="text-sm">الخط الساخن:</span>
+                        <span class="text-base tracking-wider" dir="ltr">16529</span>
+                    </a>
+
+                    <button id="mobileMenuBtn" aria-label="فتح القائمة" class="lg:hidden text-slate-700 p-2.5 rounded-lg bg-ice-100 hover:bg-skyBrand-50 transition-colors">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الموبايل المنسدلة -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-ice-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="#home" class="mobile-link block py-2.5 px-4 rounded-lg text-slate-700 hover:bg-skyBrand-50 hover:text-skyBrand-600 font-bold">الرئيسية</a>
+            <a href="#services" class="mobile-link block py-2.5 px-4 rounded-lg text-slate-700 hover:bg-skyBrand-50 hover:text-skyBrand-600 font-bold">الثلاجات والغسالات</a>
+            <a href="#about" class="mobile-link block py-2.5 px-4 rounded-lg text-slate-700 hover:bg-skyBrand-50 hover:text-skyBrand-600 font-bold">عننا</a>
+            <a href="#faq" class="mobile-link block py-2.5 px-4 rounded-lg text-slate-700 hover:bg-skyBrand-50 hover:text-skyBrand-600 font-bold">سؤال وجواب</a>
+            <a href="#privacy" class="mobile-link block py-2.5 px-4 rounded-lg text-slate-700 hover:bg-skyBrand-50 hover:text-skyBrand-600 font-bold">سياسة الخصوصية</a>
+            <a href="#contact" class="mobile-link block py-2.5 px-4 rounded-lg text-slate-700 hover:bg-skyBrand-50 hover:text-skyBrand-600 font-bold">اتصل بنا</a>
+            <a href="tel:16529" class="flex items-center justify-center gap-2 mt-3 bg-emeraldBrand-500 text-white font-bold py-3 rounded-xl shadow">
+                <i class="fa-solid fa-phone-volume"></i>
+                <span>اتصل بالخط الساخن 16529</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== قسم البداية (Hero Section) ==================== -->
+    <section id="home" class="relative pt-28 pb-20 lg:pt-36 lg:pb-24 bg-gradient-to-br from-white via-ice-50 to-skyBrand-50 hero-light-pattern overflow-hidden">
+        <!-- دوائر إضاءة فاتحة هادئة -->
+        <div class="absolute top-16 -right-24 w-96 h-96 bg-skyBrand-400/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 -left-24 w-96 h-96 bg-emeraldBrand-400/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- المحتوى النصي -->
+                <div class="lg:col-span-6 text-center lg:text-right space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-white border border-skyBrand-100 shadow-sm px-4 py-2 rounded-full text-skyBrand-600 text-sm font-bold">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emeraldBrand-500 animate-ping"></span>
+                        <span>متخصصون في صيانة الثلاجات والغسالات بالمنزل</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight text-slate-800">
+                        صيانة فورية للثلاجات والغسالات مع
+                        <span class="block mt-2 text-transparent bg-clip-text bg-gradient-to-l from-skyBrand-600 to-emeraldBrand-500 lowercase" dir="ltr">repaie any time</span>
+                    </h1>
+
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        خدمة صيانة منزلية سريعة وموثوقة بأحدث أدوات الفحص وقطع الغيار الأصلية بضمان معتمد. نصل إليك في أي وقت لإصلاح جميع أعطال الثلاجات والغسالات الأوتوماتيك وفوق أوتوماتيك.
+                    </p>
+
+                    <!-- أزرار الاتصال البارزة -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="tel:16529" class="flex items-center gap-3 bg-gradient-to-r from-emeraldBrand-500 to-emeraldBrand-600 hover:from-emeraldBrand-600 hover:to-emeraldBrand-700 text-white font-extrabold px-7 py-4 rounded-2xl shadow-lg shadow-emeraldBrand-500/25 transition-all hover:-translate-y-1 text-lg">
+                            <i class="fa-solid fa-headset text-2xl"></i>
+                            <div class="text-right leading-none">
+                                <span class="block text-xs font-medium text-emerald-50">الخط الساخن الموحد</span>
+                                <span class="block text-xl tracking-wider mt-1" dir="ltr">16529</span>
+                            </div>
+                        </a>
+
+                        <a href="tel:0483891952" class="flex items-center gap-2.5 bg-white hover:bg-skyBrand-50 border border-ice-200 text-slate-800 font-bold px-5 py-3.5 rounded-2xl shadow-soft transition-all hover:-translate-y-1">
+                            <i class="fa-solid fa-phone text-skyBrand-600"></i>
+                            <span dir="ltr">0483891952</span>
+                        </a>
+
+                        <a href="tel:01117176784" class="flex items-center gap-2.5 bg-white hover:bg-emeraldBrand-50 border border-ice-200 text-slate-800 font-bold px-5 py-3.5 rounded-2xl shadow-soft transition-all hover:-translate-y-1">
+                            <i class="fa-solid fa-mobile-screen-button text-emeraldBrand-600"></i>
+                            <span dir="ltr">01117176784</span>
+                        </a>
+                    </div>
+
+                    <!-- مميزات سريعة -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-ice-200 max-w-lg mx-auto lg:mx-0">
+                        <div class="text-center lg:text-right">
+                            <p class="text-skyBrand-600 font-extrabold text-base sm:text-lg"><i class="fa-solid fa-bolt ml-1"></i>استجابة سريعة</p>
+                            <p class="text-slate-500 text-xs font-semibold">في نفس اليوم</p>
+                        </div>
+                        <div class="text-center lg:text-right">
+                            <p class="text-emeraldBrand-600 font-extrabold text-base sm:text-lg"><i class="fa-solid fa-shield-halved ml-1"></i>ضمان معتمد</p>
+                            <p class="text-slate-500 text-xs font-semibold">على الصيانة والقطع</p>
+                        </div>
+                        <div class="text-center lg:text-right">
+                            <p class="text-skyBrand-600 font-extrabold text-base sm:text-lg"><i class="fa-solid fa-gears ml-1"></i>قطع أصلية</p>
+                            <p class="text-slate-500 text-xs font-semibold">بأفضل جودة</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- عرض صورتين متحركتين للثلاجة والغسالة -->
+                <div class="lg:col-span-6 relative">
+                    <div class="grid grid-cols-2 gap-4 sm:gap-6 items-center">
+                        <!-- صورة الثلاجة -->
+                        <div class="relative animate-float-slow">
+                            <div class="bg-white p-2.5 rounded-3xl shadow-softLg border border-ice-200">
+                                <div class="rounded-2xl overflow-hidden h-64 sm:h-80 relative">
+                                    <img 
+                                        src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=800&q=85" 
+                                        onerror="this.src='https://placehold.co/600x750/E0F2FE/0284C7?text=Refrigerator'"
+                                        alt="صيانة الثلاجات الحديثة" 
+                                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                                    >
+                                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/70 to-transparent p-4">
+                                        <span class="inline-flex items-center gap-1.5 text-white font-bold text-sm">
+                                            <i class="fa-solid fa-snowflake text-sky-300"></i> صيانة الثلاجات
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- صورة الغسالة -->
+                        <div class="relative animate-float-reverse mt-8">
+                            <div class="bg-white p-2.5 rounded-3xl shadow-softLg border border-ice-200">
+                                <div class="rounded-2xl overflow-hidden h-64 sm:h-80 relative">
+                                    <img 
+                                        src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=800&q=85" 
+                                        onerror="this.src='https://placehold.co/600x750/ECFDF5/059669?text=Washing+Machine'"
+                                        alt="صيانة الغسالات الأوتوماتيك" 
+                                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                                    >
+                                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/70 to-transparent p-4">
+                                        <span class="inline-flex items-center gap-1.5 text-white font-bold text-sm">
+                                            <i class="fa-solid fa-shirt text-emerald-300"></i> صيانة الغسالات
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- شارة ثقة عائمة -->
+                    <div class="hidden sm:flex items-center gap-3 bg-white text-slate-800 px-5 py-3.5 rounded-2xl shadow-softLg absolute -bottom-5 right-1/2 translate-x-1/2 border border-ice-200 whitespace-nowrap">
+                        <div class="w-10 h-10 rounded-xl bg-emeraldBrand-50 text-emeraldBrand-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div>
+                            <p class="font-extrabold text-sm">صيانة منزلية موثوقة 100%</p>
+                            <p class="text-xs text-slate-500">دون الحاجة لنقل الجهاز إلا للضرورة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم خدماتنا ومعرض الثلاجات والغسالات ==================== -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="inline-block text-skyBrand-600 bg-skyBrand-50 border border-skyBrand-100 font-bold text-sm px-4 py-1.5 rounded-full mb-3">خدماتنا ومعرض الصور</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-800 mb-4">صيانة احترافية للثلاجات والغسالات</h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    نركز على تقديم أفضل خدمة إصلاح وصيانة دقيقة لجميع موديلات الثلاجات والغسالات الأوتوماتيك وفوق أوتوماتيك باستخدام قطع غيار أصلية.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- بطاقة 1: صيانة الثلاجات -->
+                <article class="service-card bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-softLg border border-ice-200 transition-all duration-500 hover:-translate-y-2 reveal">
+                    <div class="service-img-wrapper h-56 relative">
+                        <img 
+                            src="https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.src='https://placehold.co/600x400/E0F2FE/0284C7?text=Fridge+Cooling'"
+                            alt="صيانة الثلاجات وإصلاح التبريد" 
+                            class="w-full h-full object-cover"
+                        >
+                        <span class="absolute top-4 right-4 bg-white/95 text-skyBrand-600 text-xs font-bold px-3 py-1.5 rounded-full shadow flex items-center gap-1.5">
+                            <span class="w-2 h-2 bg-emeraldBrand-500 rounded-full animate-pulse"></span> ثلاجات
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-skyBrand-50 text-skyBrand-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-snowflake"></i>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-slate-800">صيانة أعطال التبريد</h3>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            فحص دوائر التبريد والنوفروست، شحن الفريون الأصلي، وضبط الثيرموستات والحساسات لعودة الثلاجة لكفاءتها الكاملة.
+                        </p>
+                        <a href="tel:16529" class="inline-flex items-center justify-between w-full bg-ice-50 hover:bg-skyBrand-600 text-slate-800 hover:text-white font-bold px-4 py-3 rounded-xl transition-colors">
+                            <span>اطلب صيانة الثلاجة</span>
+                            <i class="fa-solid fa-phone-volume"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- بطاقة 2: الغسالات الأوتوماتيك -->
+                <article class="service-card bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-softLg border border-ice-200 transition-all duration-500 hover:-translate-y-2 reveal" style="transition-delay: 100ms;">
+                    <div class="service-img-wrapper h-56 relative">
+                        <img 
+                            src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.src='https://placehold.co/600x400/ECFDF5/059669?text=Front+Load+Washer'"
+                            alt="صيانة الغسالات الأوتوماتيك" 
+                            class="w-full h-full object-cover"
+                        >
+                        <span class="absolute top-4 right-4 bg-white/95 text-emeraldBrand-600 text-xs font-bold px-3 py-1.5 rounded-full shadow flex items-center gap-1.5">
+                            <span class="w-2 h-2 bg-emeraldBrand-500 rounded-full animate-pulse"></span> غسالات
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-emeraldBrand-50 text-emeraldBrand-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-shirt"></i>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-slate-800">غسالات أوتوماتيك</h3>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            إصلاح الغسالات الأوتوماتيك، تغيير الرولمان بلي والسير وطلمبة الطرد، وعلاج مشاكل الصوت العالي والاهتزاز.
+                        </p>
+                        <a href="tel:16529" class="inline-flex items-center justify-between w-full bg-ice-50 hover:bg-emeraldBrand-500 text-slate-800 hover:text-white font-bold px-4 py-3 rounded-xl transition-colors">
+                            <span>اطلب صيانة الغسالة</span>
+                            <i class="fa-solid fa-phone-volume"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- بطاقة 3: الثلاجات الحديثة -->
+                <article class="service-card bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-softLg border border-ice-200 transition-all duration-500 hover:-translate-y-2 reveal" style="transition-delay: 200ms;">
+                    <div class="service-img-wrapper h-56 relative">
+                        <img 
+                            src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.src='https://placehold.co/600x400/E0F2FE/0284C7?text=Modern+Fridge'"
+                            alt="صيانة الثلاجات الديجيتال والإنفرتر" 
+                            class="w-full h-full object-cover"
+                        >
+                        <span class="absolute top-4 right-4 bg-white/95 text-skyBrand-600 text-xs font-bold px-3 py-1.5 rounded-full shadow flex items-center gap-1.5">
+                            <span class="w-2 h-2 bg-skyBrand-500 rounded-full animate-pulse"></span> ثلاجات
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-skyBrand-50 text-skyBrand-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-slate-800">ثلاجات ديجيتال وإنفرتر</h3>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            صيانة الكارته الإلكترونية للثلاجات الحديثة، تغيير الموتور والكاوتش، وعلاج مشاكل تسريب المياه وتكوين الثلج.
+                        </p>
+                        <a href="tel:16529" class="inline-flex items-center justify-between w-full bg-ice-50 hover:bg-skyBrand-600 text-slate-800 hover:text-white font-bold px-4 py-3 rounded-xl transition-colors">
+                            <span>اطلب فحص ثلاجتك</span>
+                            <i class="fa-solid fa-phone-volume"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- بطاقة 4: صيانة الكارته والأعطال الكهربائية للغسالات -->
+                <article class="service-card bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-softLg border border-ice-200 transition-all duration-500 hover:-translate-y-2 reveal">
+                    <div class="service-img-wrapper h-56 relative">
+                        <img 
+                            src="https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.src='https://placehold.co/600x400/ECFDF5/059669?text=Washer+Service'"
+                            alt="صيانة غسالات الملابس وتنظيفها" 
+                            class="w-full h-full object-cover"
+                        >
+                        <span class="absolute top-4 right-4 bg-white/95 text-emeraldBrand-600 text-xs font-bold px-3 py-1.5 rounded-full shadow flex items-center gap-1.5">
+                            <span class="w-2 h-2 bg-emeraldBrand-500 rounded-full animate-pulse"></span> غسالات
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-emeraldBrand-50 text-emeraldBrand-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-water"></i>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-slate-800">مشاكل الصرف والسحب</h3>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            إصلاح صمامات دخول المياه، تسليك الفلاتر والخراطيم، ومعالجة أعطال عدم العصر أو توقف الغسالة أثناء الدورة.
+                        </p>
+                        <a href="tel:16529" class="inline-flex items-center justify-between w-full bg-ice-50 hover:bg-emeraldBrand-500 text-slate-800 hover:text-white font-bold px-4 py-3 rounded-xl transition-colors">
+                            <span>اطلب صيانة الغسالة</span>
+                            <i class="fa-solid fa-phone-volume"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- بطاقة 5: تغيير قطع غيار الثلاجات -->
+                <article class="service-card bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-softLg border border-ice-200 transition-all duration-500 hover:-translate-y-2 reveal" style="transition-delay: 100ms;">
+                    <div class="service-img-wrapper h-56 relative">
+                        <img 
+                            src="https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=800&q=75" 
+                            onerror="this.src='https://placehold.co/600x400/E0F2FE/0284C7?text=Fridge+Parts'"
+                            alt="قطع غيار الثلاجات الأصلية" 
+                            class="w-full h-full object-cover object-bottom"
+                        >
+                        <span class="absolute top-4 right-4 bg-white/95 text-skyBrand-600 text-xs font-bold px-3 py-1.5 rounded-full shadow flex items-center gap-1.5">
+                            <span class="w-2 h-2 bg-skyBrand-500 rounded-full animate-pulse"></span> ثلاجات
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-skyBrand-50 text-skyBrand-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-gears"></i>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-slate-800">موتور وكاوتش الثلاجة</h3>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            تركيب مواتير أصلية بضمان، واستبدال كاوتش الأبواب التالف لمنع تسرب البرودة وتقليل استهلاك الكهرباء.
+                        </p>
+                        <a href="tel:16529" class="inline-flex items-center justify-between w-full bg-ice-50 hover:bg-skyBrand-600 text-slate-800 hover:text-white font-bold px-4 py-3 rounded-xl transition-colors">
+                            <span>اطلب فني ثلاجات</span>
+                            <i class="fa-solid fa-phone-volume"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- بطاقة 6: فني صيانة بالمنزل -->
+                <article class="service-card bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-softLg border border-ice-200 transition-all duration-500 hover:-translate-y-2 reveal" style="transition-delay: 200ms;">
+                    <div class="service-img-wrapper h-56 relative">
+                        <img 
+                            src="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.src='https://placehold.co/600x400/ECFDF5/059669?text=Washing+Care'"
+                            alt="صيانة دورية للغسالات بالمنزل" 
+                            class="w-full h-full object-cover"
+                        >
+                        <span class="absolute top-4 right-4 bg-white/95 text-emeraldBrand-600 text-xs font-bold px-3 py-1.5 rounded-full shadow flex items-center gap-1.5">
+                            <span class="w-2 h-2 bg-emeraldBrand-500 rounded-full animate-pulse"></span> غسالات
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-emeraldBrand-50 text-emeraldBrand-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-toolbox"></i>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-slate-800">صيانة وبرمجة الغسالات</h3>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            فحص وإعادة برمجة اللوحة الإلكترونية (البوردة)، وتنظيف الحلة الداخلية من الترسبات لضمان أفضل أداء.
+                        </p>
+                        <a href="tel:16529" class="inline-flex items-center justify-between w-full bg-ice-50 hover:bg-emeraldBrand-500 text-slate-800 hover:text-white font-bold px-4 py-3 rounded-xl transition-colors">
+                            <span>اطلب فني غسالات</span>
+                            <i class="fa-solid fa-phone-volume"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم عننا (About Us) ==================== -->
+    <section id="about" class="py-20 bg-ice-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-14 items-center">
+                <!-- صورة توضيحية مع أنيمشن -->
+                <div class="relative reveal">
+                    <div class="bg-white p-3 rounded-3xl shadow-softLg border border-ice-200 animate-float-slow">
+                        <div class="rounded-2xl overflow-hidden">
+                            <img 
+                                src="https://images.unsplash.com/photo-1626806819282-2c1dc01a5e0c?auto=format&fit=crop&w=900&q=85" 
+                                onerror="this.src='https://placehold.co/800x600/F0F9FF/0284C7?text=About+repaie+any+time'"
+                                alt="فريق عمل مركز repaie any time لصيانة الثلاجات والغسالات" 
+                                class="w-full h-[380px] object-cover"
+                            >
+                        </div>
+                    </div>
+                    <div class="bg-white text-slate-800 p-5 rounded-2xl shadow-softLg inline-block absolute -bottom-6 left-6 border border-ice-200">
+                        <p class="text-skyBrand-600 font-black text-3xl">+10</p>
+                        <p class="text-xs text-slate-500 font-bold">سنوات خبرة في الصيانة</p>
+                    </div>
+                </div>
+
+                <!-- النبذة والإحصائيات -->
+                <div class="space-y-6 reveal">
+                    <span class="inline-block text-skyBrand-600 bg-white border border-skyBrand-100 font-bold text-sm px-4 py-1.5 rounded-full">عننا</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-slate-800 leading-snug">
+                        مركز <span class="text-skyBrand-600 lowercase" dir="ltr">repaie any time</span> شريكك الموثوق لصيانة الثلاجات والغسالات
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed text-base sm:text-lg">
+                        نحن مركز صيانة مستقل متخصص في إصلاح وصيانة الثلاجات والغسالات بسرعة ودقة عالية. هدفنا هو راحة العميل وتقديم خدمة منزلية موثوقة تلتزم بالمواعيد وتستخدم قطع غيار أصلية مع أسعار واضحة ومناسبة.
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                        <div class="flex items-start gap-3 p-4 rounded-2xl bg-white border border-ice-200 shadow-sm">
+                            <i class="fa-solid fa-circle-check text-emeraldBrand-500 text-xl mt-0.5"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-800">سرعة الاستجابة</h4>
+                                <p class="text-xs text-slate-500 mt-1">وصول الفني في أقرب وقت ممكن حسب موعدك.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-2xl bg-white border border-ice-200 shadow-sm">
+                            <i class="fa-solid fa-circle-check text-emeraldBrand-500 text-xl mt-0.5"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-800">قطع غيار أصلية</h4>
+                                <p class="text-xs text-slate-500 mt-1">نضمن كفاءة الجهاز وعمره الافتراضي.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-2xl bg-white border border-ice-200 shadow-sm">
+                            <i class="fa-solid fa-circle-check text-emeraldBrand-500 text-xl mt-0.5"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-800">الالتزام بالمواعيد</h4>
+                                <p class="text-xs text-slate-500 mt-1">احترام وقت العميل هو أساس عملنا.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-2xl bg-white border border-ice-200 shadow-sm">
+                            <i class="fa-solid fa-circle-check text-emeraldBrand-500 text-xl mt-0.5"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-800">شفافية الأسعار</h4>
+                                <p class="text-xs text-slate-500 mt-1">إبلاغك بالتكلفة قبل البدء في الإصلاح.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- إحصائيات متحركة -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-ice-200">
+                        <div class="text-center">
+                            <p class="counter text-3xl font-black text-slate-800" data-target="15000">0</p>
+                            <p class="text-xs text-slate-500 font-bold mt-1">عميل سعيد</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="counter text-3xl font-black text-emeraldBrand-600" data-target="98">0</p>
+                            <p class="text-xs text-slate-500 font-bold mt-1">% نسبة رضا العملاء</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="counter text-3xl font-black text-skyBrand-600" data-target="24">0</p>
+                            <p class="text-xs text-slate-500 font-bold mt-1">ساعة دعم وتواصل</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم سؤال وجواب (FAQ) ==================== -->
+    <section id="faq" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <span class="inline-block text-skyBrand-600 bg-skyBrand-50 border border-skyBrand-100 font-bold text-sm px-4 py-1.5 rounded-full mb-3">سؤال وجواب</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-800 mb-3">الأسئلة الشائعة</h2>
+                <p class="text-slate-600">إجابات واضحة على أكثر الاستفسارات التي تهم عملاءنا قبل طلب صيانة الثلاجات والغسالات.</p>
+            </div>
+
+            <div class="space-y-4 reveal">
+                <!-- سؤال 1 -->
+                <div class="faq-item bg-ice-50 rounded-2xl border border-ice-200 shadow-sm overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-5 text-right font-bold text-slate-800 hover:text-skyBrand-600 transition-colors">
+                        <span>كيف يمكنني طلب فني صيانة من repaie any time؟</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-slate-400"></i>
+                    </button>
+                    <div class="faq-content px-5 text-slate-600 text-sm leading-relaxed">
+                        يمكنك التواصل معنا مباشرة عبر الخط الساخن <strong dir="ltr">16529</strong> أو على الأرقام <strong dir="ltr">0483891952</strong> / <strong dir="ltr">01117176784</strong>، أو من خلال نموذج طلب الصيانة السريع في قسم "اتصل بنا".
+                    </div>
+                </div>
+
+                <!-- سؤال 2 -->
+                <div class="faq-item bg-ice-50 rounded-2xl border border-ice-200 shadow-sm overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-5 text-right font-bold text-slate-800 hover:text-skyBrand-600 transition-colors">
+                        <span>هل تتم صيانة الثلاجة أو الغسالة داخل المنزل؟</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-slate-400"></i>
+                    </button>
+                    <div class="faq-content px-5 text-slate-600 text-sm leading-relaxed">
+                        أكثر من 90% من أعطال الثلاجات والغسالات يتم تشخيصها وإصلاحها داخل المنزل فوراً أمام العميل. ولا يتم نقل الجهاز إلا في حالات نادرة تتطلب أجهزة ورشة متخصصة وبعد موافقة العميل الكاملة.
+                    </div>
+                </div>
+
+                <!-- سؤال 3 -->
+                <div class="faq-item bg-ice-50 rounded-2xl border border-ice-200 shadow-sm overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-5 text-right font-bold text-slate-800 hover:text-skyBrand-600 transition-colors">
+                        <span>هل يوجد ضمان على الصيانة وقطع الغيار المستبدلة؟</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-slate-400"></i>
+                    </button>
+                    <div class="faq-content px-5 text-slate-600 text-sm leading-relaxed">
+                        نعم، نقدم ضماناً معتمداً ومكتوباً على أعمال الصيانة وقطع الغيار الأصلية التي يتم تركيبها، لضمان اطمئنانك التام واستمرارية عمل الجهاز بكفاءة.
+                    </div>
+                </div>
+
+                <!-- سؤال 4 -->
+                <div class="faq-item bg-ice-50 rounded-2xl border border-ice-200 shadow-sm overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-5 text-right font-bold text-slate-800 hover:text-skyBrand-600 transition-colors">
+                        <span>كيف يتم تحديد تكلفة الصيانة؟</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-slate-400"></i>
+                    </button>
+                    <div class="faq-content px-5 text-slate-600 text-sm leading-relaxed">
+                        يتم تحديد التكلفة بناءً على نوع العطل وقطع الغيار المطلوبة بعد فحص الفني للجهاز، ويتم إبلاغك بالتكلفة النهائية قبل البدء في أي إصلاح وبكل شفافية.
+                    </div>
+                </div>
+
+                <!-- سؤال 5 -->
+                <div class="faq-item bg-ice-50 rounded-2xl border border-ice-200 shadow-sm overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-5 text-right font-bold text-slate-800 hover:text-skyBrand-600 transition-colors">
+                        <span>ما هي مواعيد العمل الرسمية؟</span>
+                        <i class="fa-solid fa-chevron-down faq-icon text-slate-400"></i>
+                    </button>
+                    <div class="faq-content px-5 text-slate-600 text-sm leading-relaxed">
+                        نستقبل اتصالاتكم وطلبات الصيانة طوال أيام الأسبوع بما في ذلك العطلات، ونحرص على تنسيق موعد الزيارة بما يناسب وقتك تماماً.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم سياسة الخصوصية بدون كوكيز ==================== -->
+    <section id="privacy" class="py-20 bg-ice-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="bg-white rounded-3xl p-8 sm:p-12 border border-ice-200 shadow-softLg relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-64 h-64 bg-skyBrand-100/50 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 flex flex-col md:flex-row gap-8 items-start">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-skyBrand-50 border border-skyBrand-100 flex items-center justify-center text-skyBrand-600 text-3xl">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 bg-emeraldBrand-50 border border-emeraldBrand-100 text-emeraldBrand-700 text-xs font-bold px-3 py-1 rounded-full">
+                            <i class="fa-solid fa-ban"></i> موقع خالٍ تماماً من الكوكيز (Cookie-Free)
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-800">سياسة الخصوصية بدون كوكيز</h2>
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            في <strong class="text-slate-800 lowercase" dir="ltr">repaie any time</strong> نحترم خصوصيتك بشكل كامل. نؤكد بشكل صريح أن هذا الموقع <strong>لا يستخدم أي ملفات تعريف ارتباط (Cookies)</strong> ولا يقوم بتثبيت أي أكواد تتبع أو إعلانات موجهة داخل متصفحك.
+                        </p>
+                        <ul class="grid sm:grid-cols-2 gap-3 text-sm text-slate-700 pt-2">
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-check text-emeraldBrand-500"></i>
+                                <span>لا توجد ملفات كوكيز أو أدوات تتبع خفية.</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-check text-emeraldBrand-500"></i>
+                                <span>البيانات تُستخدم فقط لتنفيذ طلب الصيانة.</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-check text-emeraldBrand-500"></i>
+                                <span>لا نبيع أو نشارك بياناتك مع أي طرف ثالث.</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="fa-solid fa-check text-emeraldBrand-500"></i>
+                                <span>تصفح آمن وخاص 100% بدون أي شروط.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم اتصل بنا (Contact Us) ==================== -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="inline-block text-skyBrand-600 bg-skyBrand-50 border border-skyBrand-100 font-bold text-sm px-4 py-1.5 rounded-full mb-3">اتصل بنا</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-800 mb-3">نحن هنا لخدمتك في أي وقت</h2>
+                <p class="text-slate-600">تواصل معنا مباشرة عبر الأرقام التالية أو أرسل طلب الصيانة وسيتواصل معك فريقنا فوراً.</p>
+            </div>
+
+            <!-- بطاقات أرقام التواصل القابلة للنقر -->
+            <div class="grid md:grid-cols-3 gap-6 mb-12 reveal">
+                <a href="tel:16529" class="group bg-gradient-to-br from-emeraldBrand-500 to-emeraldBrand-600 text-white p-7 rounded-3xl shadow-lg shadow-emeraldBrand-500/20 hover:-translate-y-2 transition-all text-center">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-white/20 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <p class="text-emerald-50 text-sm font-semibold">الخط الساخن الموحد</p>
+                    <p class="text-3xl font-black tracking-wider mt-1" dir="ltr">16529</p>
+                    <span class="inline-block mt-3 text-xs bg-white/20 px-3 py-1 rounded-full">اضغط للاتصال المباشر</span>
+                </a>
+
+                <a href="tel:0483891952" class="group bg-ice-50 border border-ice-200 p-7 rounded-3xl shadow-soft hover:shadow-softLg hover:-translate-y-2 transition-all text-center">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-white text-skyBrand-600 group-hover:bg-skyBrand-600 group-hover:text-white flex items-center justify-center text-2xl shadow-sm transition-colors">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <p class="text-slate-500 text-sm font-semibold">رقم الاتصال الأرضي</p>
+                    <p class="text-2xl font-black text-slate-800 tracking-wide mt-1" dir="ltr">0483891952</p>
+                    <span class="inline-block mt-3 text-xs bg-white text-slate-600 border border-ice-200 px-3 py-1 rounded-full">اضغط للاتصال المباشر</span>
+                </a>
+
+                <a href="tel:01117176784" class="group bg-ice-50 border border-ice-200 p-7 rounded-3xl shadow-soft hover:shadow-softLg hover:-translate-y-2 transition-all text-center">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-white text-emeraldBrand-600 group-hover:bg-emeraldBrand-500 group-hover:text-white flex items-center justify-center text-2xl shadow-sm transition-colors">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <p class="text-slate-500 text-sm font-semibold">رقم الموبايل</p>
+                    <p class="text-2xl font-black text-slate-800 tracking-wide mt-1" dir="ltr">01117176784</p>
+                    <span class="inline-block mt-3 text-xs bg-white text-slate-600 border border-ice-200 px-3 py-1 rounded-full">اضغط للاتصال المباشر</span>
+                </a>
+            </div>
+
+            <!-- نموذج طلب صيانة سريع -->
+            <div class="max-w-3xl mx-auto bg-ice-50 rounded-3xl p-8 sm:p-10 shadow-soft border border-ice-200 reveal">
+                <h3 class="text-2xl font-black text-slate-800 mb-6 flex items-center gap-3">
+                    <i class="fa-solid fa-clipboard-list text-skyBrand-600"></i>
+                    <span>نموذج طلب صيانة سريع</span>
+                </h3>
+                <form id="maintenanceForm" class="space-y-5">
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="customerName" class="block text-sm font-bold text-slate-700 mb-2">الاسم بالكامل</label>
+                            <input type="text" id="customerName" required placeholder="مثال: أحمد محمد" class="w-full px-4 py-3.5 rounded-xl bg-white border border-ice-200 focus:border-skyBrand-500 focus:ring-2 focus:ring-skyBrand-500/20 outline-none transition-all">
+                        </div>
+                        <div>
+                            <label for="customerPhone" class="block text-sm font-bold text-slate-700 mb-2">رقم الهاتف</label>
+                            <input type="tel" id="customerPhone" required placeholder="01xxxxxxxxx" class="w-full px-4 py-3.5 rounded-xl bg-white border border-ice-200 focus:border-skyBrand-500 focus:ring-2 focus:ring-skyBrand-500/20 outline-none transition-all text-right">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="applianceType" class="block text-sm font-bold text-slate-700 mb-2">نوع الجهاز</label>
+                        <select id="applianceType" required class="w-full px-4 py-3.5 rounded-xl bg-white border border-ice-200 focus:border-skyBrand-500 focus:ring-2 focus:ring-skyBrand-500/20 outline-none transition-all">
+                            <option value="" disabled selected>اختر نوع الجهاز...</option>
+                            <option value="ثلاجة">ثلاجة</option>
+                            <option value="غسالة ملابس أوتوماتيك">غسالة ملابس أوتوماتيك</option>
+                            <option value="غسالة فوق أوتوماتيك">غسالة فوق أوتوماتيك</option>
+                            <option value="ديب فريزر">ديب فريزر</option>
+                            <option value="جهاز آخر">جهاز آخر</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="customerAddress" class="block text-sm font-bold text-slate-700 mb-2">العنوان ووصف العطل</label>
+                        <textarea id="customerAddress" rows="3" required placeholder="اكتب المنطقة ووصفاً مختصراً للمشكلة..." class="w-full px-4 py-3.5 rounded-xl bg-white border border-ice-200 focus:border-skyBrand-500 focus:ring-2 focus:ring-skyBrand-500/20 outline-none transition-all resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-skyBrand-600 to-skyBrand-500 hover:from-emeraldBrand-600 hover:to-emeraldBrand-500 text-white font-extrabold py-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 text-lg">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>إرسال طلب الصيانة</span>
+                    </button>
+                </form>
+
+                <!-- رسالة تأكيد الإرسال -->
+                <div id="formFeedback" class="hidden mt-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-bold flex items-center gap-3">
+                    <i class="fa-solid fa-circle-check text-emeraldBrand-600 text-xl"></i>
+                    <span>تم استلام طلبك بنجاح! للسرعة القصوى يمكنك الاتصال بنا مباشرة على الخط الساخن <a href="tel:16529" class="underline" dir="ltr">16529</a>.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== الفوتر الفاتح (Footer) ==================== -->
+    <footer class="bg-[#F1F5F9] text-slate-600 pt-16 pb-8 border-t border-ice-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-10 pb-12 border-b border-slate-200">
+                <!-- الهوية -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-skyBrand-600 flex items-center justify-center text-white shadow-sm">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <span class="text-slate-800 font-black text-xl lowercase" dir="ltr">repaie any time</span>
+                    </div>
+                    <p class="text-sm text-slate-500 leading-relaxed">
+                        مركز صيانة مستقل متخصص في إصلاح الثلاجات والغسالات بأعلى جودة وأسرع استجابة في أي وقت.
+                    </p>
+                </div>
+
+                <!-- روابط سريعة -->
+                <div>
+                    <h4 class="text-slate-800 font-bold text-lg mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2.5 text-sm font-semibold">
+                        <li><a href="#home" class="hover:text-skyBrand-600 transition-colors">الرئيسية</a></li>
+                        <li><a href="#services" class="hover:text-skyBrand-600 transition-colors">الثلاجات والغسالات</a></li>
+                        <li><a href="#about" class="hover:text-skyBrand-600 transition-colors">عننا</a></li>
+                        <li><a href="#faq" class="hover:text-skyBrand-600 transition-colors">سؤال وجواب</a></li>
+                        <li><a href="#privacy" class="hover:text-skyBrand-600 transition-colors">سياسة الخصوصية بدون كوكيز</a></li>
+                    </ul>
+                </div>
+
+                <!-- أرقام التواصل -->
+                <div>
+                    <h4 class="text-slate-800 font-bold text-lg mb-4">تواصل مباشر</h4>
+                    <ul class="space-y-3 text-sm font-semibold">
+                        <li>
+                            <a href="tel:16529" class="flex items-center gap-2 hover:text-emeraldBrand-600 transition-colors">
+                                <i class="fa-solid fa-headset text-emeraldBrand-500"></i>
+                                <span>الخط الساخن:</span>
+                                <strong class="text-slate-800" dir="ltr">16529</strong>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tel:0483891952" class="flex items-center gap-2 hover:text-skyBrand-600 transition-colors">
+                                <i class="fa-solid fa-phone text-skyBrand-500"></i>
+                                <span>هاتف أرضي:</span>
+                                <strong class="text-slate-800" dir="ltr">0483891952</strong>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="tel:01117176784" class="flex items-center gap-2 hover:text-emeraldBrand-600 transition-colors">
+                                <i class="fa-solid fa-mobile-screen-button text-emeraldBrand-500"></i>
+                                <span>موبايل:</span>
+                                <strong class="text-slate-800" dir="ltr">01117176784</strong>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center space-y-2 text-xs text-slate-500">
+                <p>جميع الحقوق محفوظة © <span id="currentYear">2026</span> <strong class="text-slate-700 lowercase" dir="ltr">repaie any time</strong> لصيانة الثلاجات والغسالات.</p>
+                <p>تنويه: نحن مركز صيانة مستقل ولا نتبع بشكل رسمي أي توكيل أو علامة تجارية بعينها، ونقدم خدمات الصيانة والإصلاح لجميع الأجهزة خارج الضمان.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== زر الاتصال العائم الثابت ==================== -->
+    <div class="fixed bottom-6 left-6 z-50 flex flex-col gap-3">
+        <a href="tel:16529" aria-label="اتصل بالخط الساخن 16529" class="animate-pulse-ring flex items-center gap-2.5 bg-gradient-to-r from-emeraldBrand-500 to-emeraldBrand-600 text-white font-extrabold px-5 py-3.5 rounded-full shadow-xl hover:scale-105 transition-transform">
+            <i class="fa-solid fa-phone-volume text-xl"></i>
+            <span class="tracking-wider text-base" dir="ltr">16529</span>
+        </a>
+    </div>
+
+    <!-- ==================== JavaScript ==================== -->
+    <script>
+        // تحديث السنة تلقائياً
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // قائمة الموبايل
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // تفعيل الأكورديون في قسم سؤال وجواب
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-toggle');
+            btn.addEventListener('click', () => {
+                const isOpen = item.classList.contains('open');
+                faqItems.forEach(i => i.classList.remove('open'));
+                if (!isOpen) {
+                    item.classList.add('open');
+                }
+            });
+        });
+
+        // أنيمشن الظهور عند التمرير (IntersectionObserver)
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // عدادات الأرقام المتحركة (Counters) في قسم عننا
+        const counters = document.querySelectorAll('.counter');
+        let countersStarted = false;
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !countersStarted) {
+                    countersStarted = true;
+                    counters.forEach(counter => {
+                        const target = +counter.getAttribute('data-target');
+                        const duration = 1800;
+                        const stepTime = 20;
+                        const steps = duration / stepTime;
+                        const increment = target / steps;
+                        let current = 0;
+
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= target) {
+                                counter.textContent = target.toLocaleString('en-US') + (target === 15000 ? '+' : '');
+                                clearInterval(timer);
+                            } else {
+                                counter.textContent = Math.floor(current).toLocaleString('en-US');
+                            }
+                        }, stepTime);
+                    });
+                }
+            });
+        }, { threshold: 0.4 });
+
+        const aboutSection = document.getElementById('about');
+        if (aboutSection) counterObserver.observe(aboutSection);
+
+        // معالجة نموذج طلب الصيانة بدون alert
+        const maintenanceForm = document.getElementById('maintenanceForm');
+        const formFeedback = document.getElementById('formFeedback');
+
+        maintenanceForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formFeedback.classList.remove('hidden');
+            maintenanceForm.reset();
+            setTimeout(() => {
+                formFeedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
